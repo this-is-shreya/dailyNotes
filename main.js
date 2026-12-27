@@ -5,7 +5,9 @@ const {
   globalShortcut,
   shell,
   screen,
+  dialog
 } = require("electron");
+const { autoUpdater } = require('electron-updater');
 const fs = require("fs"),
   path = require("path");
 let win,
@@ -21,6 +23,53 @@ ipcMain.handle("load", () => {
     return null;
   }
 });
+function setupAutoUpdater() {
+  if (!app.isPackaged) return;
+
+  autoUpdater.autoDownload = true;
+  autoUpdater.autoInstallOnAppQuit = true;
+
+  autoUpdater.on('checking-for-update', () => {
+    console.log('Checking for updates...');
+  });
+
+  autoUpdater.on('update-available', (info) => {
+    console.log('Update available:', info.version);
+  });
+
+  autoUpdater.on('update-not-available', () => {
+    console.log('App is up to date.');
+  });
+
+  autoUpdater.on('download-progress', (progress) => {
+    console.log(`Download progress: ${Math.round(progress.percent)}%`);
+  });
+
+  autoUpdater.on('update-downloaded', async (info) => {
+    console.log('Update downloaded:', info.version);
+
+    const { response } = await dialog.showMessageBox(win, {
+      type: 'info',
+      title: 'Update available',
+      message: `dailyNote ${info.version} has been downloaded.`,
+      detail: 'Restart the application to install the update.',
+      buttons: ['Restart now', 'Later'],
+      defaultId: 0,
+      cancelId: 1
+    });
+
+    if (response === 0) {
+      autoUpdater.quitAndInstall();
+    }
+  });
+
+  autoUpdater.on('error', (error) => {
+    console.error('Auto-update error:', error);
+  });
+
+  autoUpdater.checkForUpdates().catch(console.error);
+}
+
 ipcMain.on("save", (_, db) => {
   cache = db;
   fs.writeFileSync(file() + ".tmp", JSON.stringify(db));
@@ -84,6 +133,9 @@ app.whenReady().then(() => {
     external(url);
   });
   win.loadFile("dist/index.html");
+   // Check for updates
+  setupAutoUpdater();
+  
   win.on("closed", () => app.quit());
   quick = new BrowserWindow({
     width: 640,
