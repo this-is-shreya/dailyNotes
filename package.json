@@ -1,5 +1,5 @@
 {
-  "name": "DailyNote",
+  "name": "DailyNotes",
   "version": "1.0.0",
   "main": "main.js",
   "scripts": {
@@ -35,8 +35,8 @@
     "@vitejs/plugin-react": "^4.3.0"
   },
   "build": {
-    "appId": "app.dailyNote",
-    "productName": "DailyNote",
+    "appId": "app.dailyNotes",
+    "productName": "DailyNotes",
     "files": [
       "main.js",
       "preload.js",
@@ -51,7 +51,7 @@
       {
         "provider": "github",
         "owner": "this-is-shreya",
-        "repo": "dailyNote"
+        "repo": "dailyNotes"
       }
     ]
   }

@@ -11,7 +11,7 @@ const fs = require("fs"),
 let win,
   quick,
   cache = null;
-const file = () => path.join(app.getPath("userData"), "dailyNote.json");
+const file = () => path.join(app.getPath("userData"), "dailyNotes.json");
 ipcMain.handle("load", () => {
   if (!fs.existsSync(file())) return null;
   try {
