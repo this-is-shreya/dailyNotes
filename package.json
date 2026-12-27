@@ -1,0 +1,58 @@
+{
+  "name": "DailyNote",
+  "version": "1.0.0",
+  "main": "main.js",
+  "scripts": {
+    "start": "vite build && electron .",
+    "dist": "vite build && electron-builder --publish never",
+    "publish": "vite build && electron-builder --win --publish always"
+  },
+  "dependencies": {
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "@tiptap/react": "^2.11.0",
+    "@tiptap/pm": "^2.11.0",
+    "@tiptap/starter-kit": "^2.11.0",
+    "@tiptap/extension-underline": "^2.11.0",
+    "@tiptap/extension-highlight": "^2.11.0",
+    "@tiptap/extension-link": "^2.11.0",
+    "@tiptap/extension-image": "^2.11.0",
+    "@tiptap/extension-table": "^2.11.0",
+    "@tiptap/extension-table-row": "^2.11.0",
+    "@tiptap/extension-table-cell": "^2.11.0",
+    "@tiptap/extension-table-header": "^2.11.0",
+    "lucide-react": "^0.383.0",
+    "@fontsource/inter": "^5",
+    "@fontsource/lora": "^5",
+    "@fontsource/nunito": "^5",
+    "@fontsource/jetbrains-mono": "^5",
+    "@tiptap/extension-text-align": "^2.11.0"
+  },
+  "devDependencies": {
+    "electron": "^38.0.0",
+    "electron-builder": "^26.0.0",
+    "vite": "^6.0.0",
+    "@vitejs/plugin-react": "^4.3.0"
+  },
+  "build": {
+    "appId": "app.dailyNote",
+    "productName": "DailyNote",
+    "files": [
+      "main.js",
+      "preload.js",
+      "dist/**",
+      "icon.png"
+    ],
+    "icon": "icon.png",
+    "win": {
+      "target": "nsis"
+    },
+    "publish": [
+      {
+        "provider": "github",
+        "owner": "this-is-shreya",
+        "repo": "dailyNote"
+      }
+    ]
+  }
+}
