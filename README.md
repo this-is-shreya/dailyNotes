@@ -4,7 +4,7 @@
 <img width="881" height="338" alt="image" src="https://github.com/user-attachments/assets/ebd1dd79-067b-454a-ac60-a3f4581c45fc" />
 
 ## A simple app for easy note taking
-- install the app from [here](https://github.com/this-is-shreya/dailyNotes/releases/download/v1.0.0/DailyNotes-Setup-1.0.0.exe)
+- install the app from [here](https://github.com/this-is-shreya/dailyNotes/releases/download/v1.0.1/DailyNotes-Setup-1.0.1.exe)
 - After completing installation, open the app and go to "Daily note" and click on "New note" to add a new note.
 - You can create a notebook, add todo items as well.
 
